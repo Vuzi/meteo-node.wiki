@@ -5,7 +5,7 @@ To install nodeJS, simply download the last version from one of the existing dep
     wget http://node-arm.herokuapp.com/node_latest_armhf.deb 
     sudo dpkg -i node_latest_armhf.deb
 
-You should now be able to test if node is here with `node -v` with its packet manager `npm -v`
+You should now be able to test if node is here with `node -v` and `npm -v` for its packet manager.
 
 ## Installing node-gyp
 
