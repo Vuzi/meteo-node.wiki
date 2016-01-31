@@ -1,6 +1,6 @@
 # Installing and configuring nodeJS
 
-To install nodeJS, simply download the last version from one of the existing depot. Do not use the default one with apt-get on raspbian because you won't be able to compile node plugins.
+To install Nodejs, simply download the last version from one of the existing depot. Do not use the default one with apt-get on raspbian, because you won't be able to compile node plugins.
 
     wget http://node-arm.herokuapp.com/node_latest_armhf.deb 
     sudo dpkg -i node_latest_armhf.deb
@@ -9,14 +9,14 @@ You should now be able to test if node is here with `node -v` and `npm -v` for i
 
 ## Installing node-gyp
 
-node-gyp allows you to easily build C++ plugins to nodejs on any platform (even if here it will only work on unix). It use its own 'kind of' Makefile.
+*node-gyp* allows you to easily build C++ plugins to Nodejs on any platform (even if in our case it will only work on unix). It use its own 'kind of' Makefile, which it uses to generate every informations needed to compilation and linking.
 
     npm install -g node-gyp
 
 ## Using node-gyp
-To use node-gyp and to build your first plugin, the best is to follow the simple tutorial available on the nodejs website https://nodejs.org/api/addons.html .
+To use *node-gyp* and build your first plugin, the best is to follow the simple tutorial available on the Nodejs website https://nodejs.org/api/addons.html .
 
-I won't talk much about the basic configuration, because nodejs' documentation is easy to read and understand.
+I won't talk much about the basic configuration, because nodejs' documentation is easy to read and provides a lot of useful examples.
 
 # Project configuration
 From now, your `binding.gyp` file should looks like this (with a project name addon and only one source file) : 
@@ -34,7 +34,7 @@ From now, your `binding.gyp` file should looks like this (with a project name ad
 ````
 
 ## C++ 11
-This plugin will use C++11 and wiringPi. You should install wiringPi if not already done, to easily talk to the GPIO pins of the raspberry : http://wiringpi.com/download-and-install/
+This plugin will use C++11 and wiringPi. You should install wiringPi if not already done. WiringPi provides an interface to talk to the GPIO pins of the raspberry, and can be found here : http://wiringpi.com/download-and-install/
 
 To use C++11 we need to add `-std=c++0x` to g++. We'll only add that to the `cflag` array. Every element here is added to each file defined in the `sources` array when compiled.
 
